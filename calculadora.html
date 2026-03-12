@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Científica</title>
+
+<style>
+
+body{
+background:#1c1c1c;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.calculadora{
+background:#2d2d2d;
+padding:20px;
+border-radius:15px;
+}
+
+#tela{
+width:100%;
+height:60px;
+font-size:26px;
+text-align:right;
+margin-bottom:10px;
+}
+
+button{
+width:65px;
+height:50px;
+margin:4px;
+font-size:16px;
+border:none;
+border-radius:6px;
+}
+
+.numero{background:#777;color:white;}
+.operador{background:#ff9500;color:white;}
+.funcao{background:#555;color:white;}
+.modo{background:#2e86ff;color:white;}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculadora">
+
+<input id="tela" disabled>
+
+<br>
+
+<button class="modo" onclick="trocarModo()" id="modo">DEG</button>
+<button class="funcao" onclick="func('sin')">sin</button>
+<button class="funcao" onclick="func('cos')">cos</button>
+<button class="funcao" onclick="func('tan')">tan</button>
+
+<br>
+
+<button class="funcao" onclick="func('sqrt')">√</button>
+<button class="funcao" onclick="func('log')">log</button>
+<button class="funcao" onclick="func('ln')">ln</button>
+<button class="funcao" onclick="add('(')">(</button>
+
+<br>
+
+<button class="numero" onclick="add('7')">7</button>
+<button class="numero" onclick="add('8')">8</button>
+<button class="numero" onclick="add('9')">9</button>
+<button class="operador" onclick="add('/')">÷</button>
+
+<br>
+
+<button class="numero" onclick="add('4')">4</button>
+<button class="numero" onclick="add('5')">5</button>
+<button class="numero" onclick="add('6')">6</button>
+<button class="operador" onclick="add('*')">×</button>
+
+<br>
+
+<button class="numero" onclick="add('1')">1</button>
+<button class="numero" onclick="add('2')">2</button>
+<button class="numero" onclick="add('3')">3</button>
+<button class="operador" onclick="add('-')">−</button>
+
+<br>
+
+<button class="numero" onclick="add('0')">0</button>
+<button class="numero" onclick="add('.')">.</button>
+<button class="operador" onclick="calcular()">=</button>
+<button class="operador" onclick="add('+')">+</button>
+
+<br>
+
+<button class="funcao" onclick="add(')')">)</button>
+<button class="funcao" onclick="add('Math.PI')">π</button>
+<button class="funcao" onclick="add('Math.E')">e</button>
+<button class="funcao" onclick="limpar()">C</button>
+
+</div>
+
+<script>
+
+let tela=document.getElementById("tela")
+let modoGraus=true
+
+function add(v){
+tela.value+=v
+}
+
+function func(nome){
+tela.value+=nome+"("
+}
+
+function limpar(){
+tela.value=""
+}
+
+function trocarModo(){
+
+modoGraus=!modoGraus
+
+if(modoGraus){
+document.getElementById("modo").innerText="DEG"
+}else{
+document.getElementById("modo").innerText="RAD"
+}
+
+}
+
+/* trigonometria */
+
+function sin(x){
+if(modoGraus){
+return Math.sin(x*Math.PI/180)
+}
+return Math.sin(x)
+}
+
+function cos(x){
+if(modoGraus){
+return Math.cos(x*Math.PI/180)
+}
+return Math.cos(x)
+}
+
+function tan(x){
+if(modoGraus){
+return Math.tan(x*Math.PI/180)
+}
+return Math.tan(x)
+}
+
+function log(x){
+return Math.log10(x)
+}
+
+function ln(x){
+return Math.log(x)
+}
+
+function sqrt(x){
+return Math.sqrt(x)
+}
+
+function calcular(){
+
+try{
+
+let exp=tela.value
+tela.value=eval(exp)
+
+}catch{
+
+tela.value="Erro"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
